@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Payment Methods & Delivery Details</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #2874f0;
+      color: white;
+      padding: 15px 20px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    main {
+      max-width: 600px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #2874f0;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+    label {
+      margin: 10px 0 5px;
+      font-weight: 600;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    .payment-methods {
+      margin: 20px 0;
+    }
+    .payment-methods label {
+      font-weight: normal;
+      margin-right: 15px;
+    }
+    button {
+      margin-top: 25px;
+      padding: 12px;
+      background-color: #2874f0;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #1a4ed8;
+    }
+  </style>
+</head>
+<body>
+  <header>Payment & Delivery</header>
+  <main>
+    <h2>Delivery Details</h2>
+    <form id="deliveryForm">
+      <label for="fullName">Full Name</label>
+      <input type="text" id="fullName" name="fullName" required />
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" required />
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}" placeholder="10-digit number" />
+
+      <label for="address">Delivery Address</label>
+      <input type="text" id="address" name="address" required />
+
+      <label for="city">City</label>
+      <input type="text" id="city" name="city" required />
+
+      <label for="state">State</label>
+      <input type="text" id="state" name="state" required />
+
+      <label for="zip">Zip / Postal Code</label>
+      <input type="text" id="zip" name="zip" required />
+
+      <h2>Payment Methods</h2>
+      <div class="payment-methods">
+        <label><input type="radio" name="payment" value="credit-card" required /> Credit Card</label>
+        <label><input type="radio" name="payment" value="debit-card" /> Debit Card</label>
+        <label><input type="radio" name="payment" value="net-banking" /> Net Banking</label>
+        <label><input type="radio" name="payment" value="upi" /> UPI</label>
+        <label><input type="radio" name="payment" value="cod" /> Cash on Delivery</label>
+      </div>
+
+      <button type="submit">Proceed to Pay</button>
+    </form>
+  </main>
+  <script>
+    const deliveryForm = document.getElementById('deliveryForm');
+    deliveryForm.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const address = document.getElementById('address').value.trim();
+      const zip = document.getElementById('zip').value.trim();
+      const zipPattern = /^[0-9]{5,6}$/;
+
+      if (address.length < 10) {
+        alert('Please enter a valid delivery address (at least 10 characters).');
+        return;
+      }
+
+      if (!zipPattern.test(zip)) {
+        alert('Please enter a valid postal code (5 or 6 digit number).');
+        return;
+      }
+
+      alert('Payment and delivery details submitted successfully!');
+      // Here you can add further processing logic like sending data to server
+    });
+
+    // Add Home button and its click event
+    const mainElement = document.querySelector('main');
+    const homeButton = document.createElement('button');
+    homeButton.textContent = 'Home';
+    homeButton.style.position = 'absolute';
+    homeButton.style.top = '20px';
+    homeButton.style.left = '20px';
+    homeButton.style.padding = '12px';
+    homeButton.style.backgroundColor = '#2874f0';
+    homeButton.style.color = 'white';
+    homeButton.style.border = 'none';
+    homeButton.style.borderRadius = '8px';
+    homeButton.style.fontSize = '18px';
+    homeButton.style.cursor = 'pointer';
+    homeButton.addEventListener('click', () => {
+      window.location.href = 'index.html';
+    });
+    document.body.appendChild(homeButton);
+  </script>
+</body>
+</html>

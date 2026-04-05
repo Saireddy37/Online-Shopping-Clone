@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>All Mobiles - Flipkart Clone</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .mobile-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+    .mobile-card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      width: 200px;
+      padding: 15px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+    }
+    .mobile-card img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+    .mobile-card p {
+      margin: 10px 0 5px 0;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .mobile-card strong {
+      color: #2874f0;
+      font-size: 14px;
+    }
+    .add-to-cart-btn {
+      background-color: #2874f0;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+      width: 100%;
+      font-size: 14px;
+      transition: background-color 0.3s;
+    }
+    .add-to-cart-btn:hover {
+      background-color: #1a4db7;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav style="display:flex; justify-content:center; margin-bottom:20px;">
+      <a href="index.html" style="text-decoration:none; font-weight:bold; color:#2874f0; font-size:18px;">Home</a>
+    </nav>
+  </header>
+  <main>
+    <h1>All Mobiles</h1>
+    <div class="mobile-container">
+      <div class="mobile-card" data-name="moto g35 5G" data-price="From ₹9,999" data-image="assests/Images/Mid_section_Images/cardseries1.webp">
+        <img src="assests/Images/Mid_section_Images/cardseries1.webp" alt="moto g35 5G" />
+        <p>moto g35 5G</p>
+        <strong>From ₹9,999</strong>
+        <button class="add-to-cart-btn">Add to Cart</button>
+      </div>
+      <div class="mobile-card" data-name="Nothing Phone" data-price="From ₹21,999*" data-image="assests/Images/Mid_section_Images/cardseries2.webp">
+        <img src="assests/Images/Mid_section_Images/cardseries2.webp" alt="Nothing Phone" />
+        <p>Nothing Phone</p>
+        <strong>From ₹21,999*</strong>
+        <button class="add-to-cart-btn">Add to Cart</button>
+      </div>
+      <div class="mobile-card" data-name="Moto Edge 50" data-price="From ₹20,999*" data-image="assests/Images/Mid_section_Images/cardseries3.webp">
+        <img src="assests/Images/Mid_section_Images/cardseries3.webp" alt="Moto Edge 50" />
+        <p>Moto Edge 50</p>
+        <strong>From ₹20,999*</strong>
+        <button class="add-to-cart-btn">Add to Cart</button>
+      </div>
+      <div class="mobile-card" data-name="Poco M7 Pro 5G" data-price="From ₹13,999*" data-image="assests/Images/Mid_section_Images/cardseries4.webp">
+        <img src="assests/Images/Mid_section_Images/cardseries4.webp" alt="Poco M7 Pro 5G" />
+        <p>Poco M7 Pro 5G</p>
+        <strong>From ₹13,999*</strong>
+        <button class="add-to-cart-btn">Add to Cart</button>
+      </div>
+      <div class="mobile-card" data-name="Redmi Note 1" data-price="Just ₹29,999*" data-image="assests/Images/Mid_section_Images/cardseries5.webp">
+        <img src="assests/Images/Mid_section_Images/cardseries5.webp" alt="Redmi Note 1" />
+        <p>Redmi Note 1</p>
+        <strong>Just ₹29,999*</strong>
+        <button class="add-to-cart-btn">Add to Cart</button>
+      </div>
+      <div class="mobile-card" data-name="Samsung S23" data-price="From ₹49,999*" data-image="assests/Images/Mid_section_Images/cardseries6.webp">
+        <img src="assests/Images/Mid_section_Images/cardseries6.webp" alt="Samsung S23" />
+        <p>Samsung S23</p>
+        <strong>From ₹49,999*</strong>
+        <button class="add-to-cart-btn">Add to Cart</button>
+      </div>
+      <div class="mobile-card" data-name="moto g64 5G" data-price="Just ₹12,999*" data-image="assests/Images/Mid_section_Images/cardseries7.webp">
+        <img src="assests/Images/Mid_section_Images/cardseries7.webp" alt="moto g64 5G" />
+        <p>moto g64 5G</p>
+        <strong>Just ₹12,999*</strong>
+        <button class="add-to-cart-btn">Add to Cart</button>
+      </div>
+      <div class="mobile-card" data-name="Realme P1 5g" data-price="From ₹13,999*" data-image="assests/Images/Mid_section_Images/cardseries8.webp">
+        <img src="assests/Images/Mid_section_Images/cardseries8.webp" alt="Realme P1 5g" />
+        <p>Realme P1 5g</p>
+        <strong>From ₹13,999*</strong>
+        <button class="add-to-cart-btn">Add to Cart</button>
+      </div>
+    </div>
+  </main>
+
+  <div id="cart-section" style="position: fixed; top: 20px; right: 20px; cursor: pointer; background: white; border: 1px solid #ccc; border-radius: 5px; padding: 10px; width: 250px; z-index: 1000;">
+    <img src="assests/Images/Nav_Svg_Image/cart.svg" alt="cart-icon" style="width: 24px; vertical-align: middle;" />
+    <span>Cart</span>
+    <span id="cart-count" style="background: red; color: white; border-radius: 50%; padding: 2px 6px; font-size: 12px; display: none; margin-left: 5px;">0</span>
+    <div id="cart-items-dropdown" style="display: none; background: white; color: black; max-height: 300px; overflow-y: auto; border: 1px solid #ccc; border-radius: 5px; margin-top: 10px; padding: 10px;">
+      <h4 style="margin: 0 0 10px 0; border-bottom: 1px solid #ccc; padding-bottom: 5px;">Cart Items</h4>
+      <ul id="cart-items-list" style="list-style: none; padding: 0; margin: 0; max-height: 250px; overflow-y: auto;"></ul>
+      <div style="text-align: center; margin-top: 10px;">
+        <button id="checkout-btn" style="background-color: #2874f0; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer;">Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Handle click on mobile card to go to product details
+    document.querySelectorAll('.mobile-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        // Prevent event if Add to Cart button clicked
+        if(e.target.classList.contains('add-to-cart-btn')) return;
+
+        const name = card.getAttribute('data-name');
+        const image = card.getAttribute('data-image');
+        localStorage.setItem('productName', name);
+        localStorage.setItem('productImage', image);
+        window.location.href = 'product-details.html';
+      });
+    });
+  </script>
+  <script src="addToCart.js"></script>
+</body>
+</html>

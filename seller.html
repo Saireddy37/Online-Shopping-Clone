@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Become a Seller | SSMP Online Store</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: url('https://images.unsplash.com/photo-1542831371-d531d36971e6') no-repeat center center/cover;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      backdrop-filter: blur(5px);
+    }
+
+    .seller-box {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+      border-radius: 15px;
+      padding: 30px;
+      width: 100%;
+      max-width: 500px;
+      backdrop-filter: blur(10px);
+      color: white;
+      animation: fadeIn 1s ease-out;
+    }
+
+    .seller-box h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+
+    .seller-box input,
+    .seller-box textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      font-size: 16px;
+    }
+
+    .seller-box input[type="file"] {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .seller-box input:focus,
+    .seller-box textarea:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .seller-box button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(to right, #00c6ff, #0072ff);
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    .seller-box button:hover {
+      background: linear-gradient(to right, #0072ff, #00c6ff);
+    }
+
+    .back-link {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .back-link a {
+      color: #f1f1f1;
+      text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="seller-box">
+    <h2>Become a Seller</h2>
+    <form id="sellerForm">
+      <input type="text" id="itemName" placeholder="Item Name" required>
+      <textarea id="itemDescription" rows="4" placeholder="Item Description" required></textarea>
+      <input type="number" id="itemPrice" placeholder="Price in ₹" required>
+      <input type="file" id="itemImage" accept="image/*" required>
+      <button type="submit">Submit Item</button>
+    </form>
+    <div class="back-link">
+      <a href="index.html">Back to Home</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('sellerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('itemName').value.trim();
+      const desc = document.getElementById('itemDescription').value.trim();
+      const price = document.getElementById('itemPrice').value.trim();
+      const image = document.getElementById('itemImage').files[0];
+
+      if (!name || !desc || !price || !image) {
+        alert("Please fill out all fields and upload an image.");
+        return;
+      }
+
+      alert(Thank you! Your item "${name}" has been submitted.);
+      // Optional: You can store in localStorage or send to a server backend here.
+      document.getElementById('sellerForm').reset();
+    });
+  </script>
+</body>
+</html>

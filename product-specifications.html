@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product Specifications</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Poppins', sans-serif; padding: 20px; max-width: 600px; margin: auto; }
+    label {
+      display: block;
+      margin: 10px 0 5px 0;
+      font-weight: bold;
+    }
+    select, input[type="number"] {
+      padding: 5px;
+      font-size: 16px;
+      width: 100%;
+      max-width: 300px;
+    }
+    #add-to-cart-btn {
+      background-color: #2874f0;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 20px;
+      font-size: 16px;
+      width: 100%;
+      max-width: 300px;
+    }
+    #add-to-cart-btn:hover {
+      background-color: #1a4db7;
+    }
+    .product-info {
+      margin-bottom: 20px;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="product-info">
+    <h2 id="product-name"></h2>
+    <img id="product-image" src="" alt="Product Image" />
+  </div>
+
+  <script>
+    const name = localStorage.getItem('productName');
+    const image = localStorage.getItem('productImage');
+
+    document.getElementById('product-name').textContent = name;
+    document.getElementById('product-image').src = image;
+
+    // List of products that require RAM selection
+    const productsWithRamOption = ['moto g35 5G', 'Nothing Phone', 'Moto Edge 50', 'Poco M7 Pro 5G', 'Redmi Note 1', 'Samsung S23', 'moto g64 5G', 'Realme P1 5g'];
+
+    // Show or hide RAM select based on product
+    const ramSelectDiv = document.getElementById('ram-select').parentElement;
+    if (!productsWithRamOption.includes(name)) {
+      ramSelectDiv.style.display = 'none';
+    } else {
+      ramSelectDiv.style.display = 'block';
+    }
+  </script>
+
+  <div>
+    <label for="size-select">Size / Specifications:</label>
+    <select id="size-select">
+      <option value="" disabled selected>Select size/specifications</option>
+      <option value="Small">Small</option>
+      <option value="Medium">Medium</option>
+      <option value="Large">Large</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="ram-select">RAM:</label>
+    <select id="ram-select">
+      <option value="" disabled selected>Select RAM</option>
+      <option value="4GB">4GB</option>
+      <option value="6GB">6GB</option>
+      <option value="8GB">8GB</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="color-select">Color:</label>
+    <select id="color-select">
+      <option value="" disabled selected>Select color</option>
+      <option value="Red">Red</option>
+      <option value="Blue">Blue</option>
+      <option value="Black">Black</option>
+      <option value="White">White</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="quantity-input">Quantity:</label>
+    <input type="number" id="quantity-input" min="1" value="1" />
+  </div>
+
+  <button id="add-to-cart-btn">Add to Cart</button>
+  <button id="proceed-btn" style="margin-left: 10px;">Proceed</button>
+
+  <script>
+    const name = localStorage.getItem('productName');
+    const image = localStorage.getItem('productImage');
+
+    document.getElementById('product-name').textContent = name;
+    document.getElementById('product-image').src = image;
+
+    function validateForm() {
+      const size = document.getElementById('size-select').value;
+      const ram = document.getElementById('ram-select').value;
+      const color = document.getElementById('color-select').value;
+      const quantity = parseInt(document.getElementById('quantity-input').value, 10);
+
+      if (!size) {
+        alert('Please select a storage capacity.');
+        return false;
+      }
+      if (!ram) {
+        alert('Please select RAM.');
+        return false;
+      }
+      if (!color) {
+        alert('Please select a color.');
+        return false;
+      }
+      if (!quantity || quantity < 1) {
+        alert('Please enter a valid quantity (minimum 1).');
+        return false;
+      }
+      return true;
+    }
+
+    document.getElementById('add-to-cart-btn').addEventListener('click', () => {
+      if (!validateForm()) return;
+
+      const size = document.getElementById('size-select').value;
+      const ram = document.getElementById('ram-select').value;
+      const color = document.getElementById('color-select').value;
+      const quantity = parseInt(document.getElementById('quantity-input').value, 10);
+
+      // Retrieve price from localStorage or set default
+      let price = 'Price not available';
+      const productCards = document.querySelectorAll('.mobile-card');
+      productCards.forEach(card => {
+        if (card.getAttribute('data-name') === name) {
+          price = card.getAttribute('data-price') || price;
+        }
+      });
+
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.push({
+        name: name,
+        image: image,
+        size: size,
+        ram: ram,
+        color: color,
+        quantity: quantity,
+        price: price
+      });
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert(`${name} (${size}, ${ram}, ${color}, Qty: ${quantity}) has been added to your cart.`);
+      window.location.href = 'payment-delivery.html'; // Redirect to payment page as requested
+    });
+
+    document.getElementById('proceed-btn').addEventListener('click', () => {
+      if (!validateForm()) return;
+      // Open payment page in a new tab without adding to cart
+      window.open('payment-delivery.html', '_blank');
+    });
+  </script>
+
+</body>
+</html>
